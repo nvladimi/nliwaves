@@ -1,7 +1,6 @@
 #include "header.h"
 
 static int    np, myid;
-       char   msg[80];
 
 void ic_header(geom_ptr geom, ctrl_ptr ctrl, ic_ptr ic);
 

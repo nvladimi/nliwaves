@@ -3,10 +3,6 @@
 static int    np, myid;
 
 static char   runname[80];
-       char   filename[80];  
-       char   msg[80];
-
-       FILE   *thefile;
 
 static  unsigned short currentseed[3];
 
@@ -27,7 +23,9 @@ void myrand48_save(int filecount)
 {
   int            Nx, Ny, flag;
   long int       buffsize;
-  MPI_Status    status;
+  MPI_Status     status;
+  char           filename[80];
+  FILE          *thefile;
 
   
   buffsize = 3 * sizeof(unsigned short);
@@ -61,6 +59,8 @@ void myrand48_read(ctrl_ptr ctrl, int filecount)
   int           Nx, Ny, flag, i;
   long int      buffsize;
   MPI_Status    status;
+  char          filename[80];
+  FILE         *thefile;
 
 
   MPI_Comm_rank(MPI_COMM_WORLD, &myid);
