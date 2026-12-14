@@ -18,7 +18,7 @@ CAPILLARY = capillary.x
 C_IC      = main_ic.c grids.c fftw_wrap.c fft_extra.c io.c ic.c  timers.c 
 
 C_NLS     = main.c grids.c fftw_wrap.c fft_extra.c io.c parameters.c evolve_ss.c \
-            infodat.c diag_nls.c \
+            infodat.c diag_nls.c myrand48.c \
             diag_spectrum.c diag_pdf.c diag_qflux_avg.c\
             timers.c\
             arrays.c  collapseDB.c  collapseInt.c  mask.c
@@ -36,7 +36,7 @@ C_CAPILLARY= main.c grids.c fftw_wrap.c  fft_extra.c io.c parameters.c evolve_rk
             arrays.c  collapse_one.c mask.c
 
 
-C_NLSPOST = post.c grids.c fftw_wrap.c fft_extra.c corrfun.c \
+C_NLSPOST = post.c grids.c fftw_wrap.c fft_extra.c  \
             post_io.c post_param.c \
             post_blur.c post_bumps.c post_corrfun.c post_corrfunx.c \
             post_condensate.c \
