@@ -2,7 +2,6 @@
 #include <time.h>
 
 static int    np, myid;
-       char   msg[80];
 
 void print_header(geom_ptr geom, ctrl_ptr ctrl, 
                   phys_ptr phys, diag_ptr diag);
@@ -18,7 +17,9 @@ void parameters(int *argc, char ***argv,
   char       filename[80];  
   FILE      *thefile;
   double     pi;
-  
+  char       msg[80];
+
+
   MPI_Comm_rank(MPI_COMM_WORLD, &myid);
   MPI_Comm_size(MPI_COMM_WORLD, &np);
 
