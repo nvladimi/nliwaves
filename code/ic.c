@@ -4,6 +4,8 @@
 #define  SpTail   2
 #define  SpExp    3
 #define  SpGauss  4
+#define  SpRing   5
+#define  SpTophat 6
 
 static double  dx;
 static double  Lx, Ly;
@@ -125,6 +127,16 @@ void ic_set(fftw_complex *psi, geom_ptr geom, ic_ptr ic)
 
     icSpectrum(A, ic->kmin, ic->kmax, ic->numParticles,
 	       ic->nCondensate, ic->Seed, SpTail);
+
+  else if( strcmp(ic->type,"sp_ring") == 0 )
+
+    icSpectrum(A, ic->kmin, ic->kmax, ic->numParticles,
+	       ic->nCondensate, ic->Seed, SpRing);
+
+  else if( strcmp(ic->type,"sp_tophat") == 0 )
+
+    icSpectrum(A, ic->kmin, ic->kmax, ic->numParticles,
+	       ic->nCondensate, ic->Seed, SpTophat);
 
   else if( strcmp(ic->type,"gauss_noise") == 0 )
 
@@ -617,6 +629,18 @@ void icSpectrum(fftw_complex **A, double kmin, double kmax,
       h  = sqrt(-2*log(h));
       h  = h*exp(-kk/mu);
       hh = h*h;
+      break;
+    case SpRing:
+      h  = (k-32.0)/4.0;
+      hh  = exp(-h*h);
+      h = sqrt(hh);
+      break;
+    case SpTophat:
+      if (k<16)    
+        hh = 1;
+      else
+        hh = 0;
+      h  = sqrt(hh); 
       break;
     }
 
